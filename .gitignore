@@ -1,0 +1,172 @@
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.classpath
+.project
+.settings/
+bin/
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### NetBeans ###
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+.factorypath
+dependency-reduced-pom.xml
+
+### Spring Boot ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+!/.mvn/wrapper/maven-wrapper.jar
+
+### Application Properties ###
+*.db
+application-local.yml
+application-local.properties
+application-dev.yml
+application-dev.properties
+application-prod.yml
+application-prod.properties
+!application.yml
+!application.properties
+
+### Logs ###
+logs/
+*.log
+spring.log
+spring-boot-logger.log
+console.log
+
+### OS ###
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+### Gradle ###
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### Maven ###
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+!/.mvn/wrapper/maven-wrapper.jar
+
+### Telegram Bot Specific ###
+bot-session/
+*.session
+*.session-journal
+
+### Secrets and Sensitive Data ###
+*.secret
+*.key
+*.pem
+*.p12
+*.keystore
+secrets/
+credentials/
+
+### Docker ###
+.docker/
+*.pid
+docker-compose.override.yml
+
+### Temp files ###
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+### Test files ###
+test-output/
+*.test
+test-reports/
+surefire-reports/
+
+### Backup files ###
+*.bak
+*.orig
+*.old
+
+### Project specific ###
+# Ignore compiled files
+*.class
+
+# Ignore package manager specific
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Ignore system files
+*.DS_Store
+Thumbs.db
+
+# Ignore IDE project files (except if you want to keep workspace)
+!.idea/codeStyles/
+!.idea/runConfigurations/
+
+### Custom Rules ###
+# Ignore generated documentation
+/docs/generated/
+/api-docs/
+
+# Ignore upload directory
+/uploads/
+/files/
+/temp/
+
+# Ignore database files (if using embedded DB)
+*.h2.db
+*.mv.db
+*.tracing.db
+testdb.*
+data/
+
+# Ignore certificates and keys
+*.crt
+*.csr
+*.key
+*.p8
+*.p12
+*.jks
+
+### Telegram Bot Token ###
+# Make sure to never commit your bot token!
+application.yml
+application.properties
+!application-sample.yml
+!application-sample.properties
