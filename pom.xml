@@ -20,6 +20,8 @@
     <properties>
         <java.version>17</java.version>
         <telegram.version>6.9.7.1</telegram.version>
+        <commons-text.version>1.11.0</commons-text.version>
+        <commons-lang3.version>3.20.0</commons-lang3.version>
     </properties>
 
     <dependencies>
@@ -36,11 +38,22 @@
             <version>${telegram.version}</version>
         </dependency>
 
-        <!-- Lombok (опционально) -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-text</artifactId>
+            <version>${commons-text.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>${commons-lang3.version}</version>
         </dependency>
     </dependencies>
 
