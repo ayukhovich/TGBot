@@ -1,0 +1,24 @@
+telegram:
+  bot:
+    token: 8362561387:AAEEMASFt6AOhnmZjHqCPPw0PTKlqzgb9ak
+    username: Test_Yu_Java_bot
+
+  mode: POLLING
+  worker-thread-count: 10
+
+#  state-repository:
+#    type: memory
+#  fsm:
+#    ttl-minutes: 60
+
+server:
+  port: 8080
+
+
+spring:
+  application:
+    name: telegram-bot
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
