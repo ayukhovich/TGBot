@@ -1,6 +1,6 @@
 package com.example.telegrambot.bot;
 
-import com.example.telegrambot.service.BotService;
+import com.example.telegrambot.command.CommandRegistry;
 import com.example.telegrambot.service.UserActivityService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.text.StringEscapeUtils;
@@ -16,18 +16,19 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 @Component
 public class MyTelegramBot extends TelegramLongPollingBot {
 
-    private final BotService botService;
+    private final CommandRegistry commandRegistry;
     private final UserActivityService userActivityService;
 
     @Value("${telegram.bot.username}")
     private String botUsername;
 
-    public MyTelegramBot(BotService botService,
+    public MyTelegramBot(CommandRegistry commandRegistry,
                           UserActivityService userActivityService,
                           @Value("${telegram.bot.token}") String botToken) {
         super(botToken);
-        this.botService = botService;
+        this.commandRegistry = commandRegistry;
         this.userActivityService = userActivityService;
+        this.userActivityService.setBot(this);
     }
 
     @Override
@@ -44,14 +45,7 @@ public class MyTelegramBot extends TelegramLongPollingBot {
 
             log.info("Получено сообщение от @{}: {}", userName, messageText);
 
-            String responseText;
-            
-            if (messageText.toLowerCase().startsWith("/echo ")) {
-                String textToEcho = messageText.substring(6);
-                responseText = botService.echo(textToEcho);
-            } else {
-                responseText = botService.processCommand(messageText, userName);
-            }
+            String responseText = commandRegistry.processCommand(messageText, userName);
             
             userActivityService.recordUserActivity(chatId, update);
             sendMessage(chatId, responseText);

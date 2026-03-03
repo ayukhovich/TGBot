@@ -6,6 +6,11 @@ telegram:
   mode: POLLING
   worker-thread-count: 10
 
+  cleanup:
+    enabled: true
+    interval-ms: 10000
+    inactive-timeout-ms: 60000
+
 #  state-repository:
 #    type: memory
 #  fsm:
