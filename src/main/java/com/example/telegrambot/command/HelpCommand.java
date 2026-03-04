@@ -1,17 +1,14 @@
 package com.example.telegrambot.command;
 
-import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 @BotCommand(name = "/help", description = "показать список команд")
 public class HelpCommand implements CommandHandler {
 
-    private final CommandRegistry commandRegistry;
-
-    public HelpCommand(ObjectProvider<CommandRegistry> commandRegistryProvider) {
-        this.commandRegistry = commandRegistryProvider.getObject();
-    }
+    @Autowired
+    private CommandRegistry commandRegistry;
 
     @Override
     public String handle(String userName, String args) {

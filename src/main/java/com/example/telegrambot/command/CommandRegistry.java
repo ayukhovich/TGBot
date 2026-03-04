@@ -16,15 +16,6 @@ public class CommandRegistry {
     private final Map<String, CommandHandler> commandHandlers = new LinkedHashMap<>();
     private final Map<String, String> commandDescriptions = new LinkedHashMap<>();
 
-    public CommandRegistry(List<CommandHandler> handlers) {
-        for (CommandHandler handler : handlers) {
-            BotCommand annotation = handler.getClass().getAnnotation(BotCommand.class);
-            if (annotation != null) {
-                register(annotation.name(), handler, annotation.description());
-            }
-        }
-    }
-
     public void register(String command, CommandHandler handler) {
         register(command, handler, "");
     }

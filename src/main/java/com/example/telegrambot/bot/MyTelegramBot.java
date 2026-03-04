@@ -2,8 +2,10 @@ package com.example.telegrambot.bot;
 
 import com.example.telegrambot.command.CommandRegistry;
 import com.example.telegrambot.service.UserActivityService;
+import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.text.StringEscapeUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
@@ -16,19 +18,22 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 @Component
 public class MyTelegramBot extends TelegramLongPollingBot {
 
-    private final CommandRegistry commandRegistry;
-    private final UserActivityService userActivityService;
+    @Autowired
+    private CommandRegistry commandRegistry;
+
+    @Autowired
+    private UserActivityService userActivityService;
 
     @Value("${telegram.bot.username}")
     private String botUsername;
 
-    public MyTelegramBot(CommandRegistry commandRegistry,
-                          UserActivityService userActivityService,
-                          @Value("${telegram.bot.token}") String botToken) {
+    public MyTelegramBot(@Value("${telegram.bot.token}") String botToken) {
         super(botToken);
-        this.commandRegistry = commandRegistry;
-        this.userActivityService = userActivityService;
-        this.userActivityService.setBot(this);
+    }
+
+    @PostConstruct
+    public void init() {
+        userActivityService.setBot(this);
     }
 
     @Override
